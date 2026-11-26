@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FileCheck2, LockKeyhole } from "lucide-react";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const STORAGE_KEY = "student-cis-submissions";
 
@@ -58,7 +57,6 @@ export default function SemesterResults() {
   );
 
   return (
-    <StudentLayout>
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -246,6 +244,5 @@ export default function SemesterResults() {
           </div>
         )}
       </div>
-    </StudentLayout>
   );
 }

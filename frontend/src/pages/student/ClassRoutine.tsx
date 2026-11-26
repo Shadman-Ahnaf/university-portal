@@ -1,6 +1,3 @@
-
-import StudentLayout from "../../layouts/StudentLayout";
-
 const student = {
   name: "Shadman Ahnaf",
   studentId: "23103012",
@@ -19,7 +16,6 @@ const routine = [
 
 export default function ClassRoutine() {
   return (
-    <StudentLayout>
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
           <div className="bg-sky-500 px-5 py-7 text-center text-white sm:py-9">
@@ -91,6 +87,5 @@ export default function ClassRoutine() {
           </div>
         </div>
       </div>
-    </StudentLayout>
   );
 }

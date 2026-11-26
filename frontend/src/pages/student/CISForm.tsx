@@ -3,7 +3,6 @@ import { useState } from "react";
 import type { Dispatch, SetStateAction, FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const STORAGE_KEY = "student-cis-submissions";
 
@@ -109,14 +108,12 @@ export default function CISForm() {
 
   if (!course) {
     return (
-      <StudentLayout>
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
           <h1 className="font-semibold text-slate-800">Course not found</h1>
           <Link to="/student/results" className="mt-4 inline-block text-sm font-semibold text-blue-700">
             Return to Results
           </Link>
         </div>
-      </StudentLayout>
     );
   }
 
@@ -166,7 +163,6 @@ export default function CISForm() {
   );
 
   return (
-    <StudentLayout>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="flex items-center gap-3">
           <Link
@@ -289,6 +285,5 @@ export default function CISForm() {
           </button>
         </div>
       </form>
-    </StudentLayout>
   );
 }

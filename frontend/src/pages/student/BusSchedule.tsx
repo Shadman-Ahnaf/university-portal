@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const busRoutes = [
   {
@@ -157,7 +156,6 @@ export default function BusSchedule() {
   const [expandedBus, setExpandedBus] = useState<string | null>(null);
 
   return (
-    <StudentLayout>
       <div className="mx-auto max-w-6xl space-y-5">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
           Bus Schedule
@@ -279,6 +277,5 @@ export default function BusSchedule() {
           })}
         </div>
       </div>
-    </StudentLayout>
   );
 }

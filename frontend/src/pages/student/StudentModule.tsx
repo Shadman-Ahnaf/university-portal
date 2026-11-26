@@ -2,7 +2,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Construction } from "lucide-react";
 import Card from "../../components/ui/Card";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const moduleNames: Record<string, string> = {
   "particular-information": "Particular Information",
@@ -23,7 +22,7 @@ export default function StudentModule() {
   const title = module ? moduleNames[module] : undefined;
 
   return (
-    <StudentLayout>
+    <>
       <div className="mb-6">
         <Link
           to="/student/dashboard"
@@ -49,6 +48,6 @@ export default function StudentModule() {
           stages.
         </p>
       </Card>
-    </StudentLayout>
+    </>
   );
 }

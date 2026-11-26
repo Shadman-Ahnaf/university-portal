@@ -8,13 +8,11 @@ import {
   Wallet,
   UserRound,
   History,
-  FileCheck,
   Bus,
   ClipboardCheck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Card from "../../components/ui/Card";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const modules = [
   {
@@ -60,7 +58,7 @@ const modules = [
   {
     title: "Payment Information",
     description: "Review invoices, outstanding dues and payment history.",
-    path: "/student/payments",
+    path: "/student/payment",
     icon: Wallet,
     color: "bg-amber-100 text-amber-700",
     accent: "border-t-amber-500",
@@ -93,8 +91,7 @@ const modules = [
 
 export default function Dashboard() {
   return (
-    <StudentLayout>
-      <div className="space-y-7">
+          <div className="space-y-7">
         <section className="rounded-xl border border-slate-200 bg-white px-5 py-6 sm:px-7">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -156,6 +153,5 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-    </StudentLayout>
   );
 }

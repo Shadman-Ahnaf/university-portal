@@ -1,5 +1,3 @@
-
-import StudentLayout from "../../layouts/StudentLayout";
 import { FileDown } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -78,7 +76,6 @@ export default function CompletedCourses() {
   };
 
   return (
-    <StudentLayout>
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -171,6 +168,5 @@ export default function CompletedCourses() {
           </div>
         </div>
       </div>
-    </StudentLayout>
   );
 }

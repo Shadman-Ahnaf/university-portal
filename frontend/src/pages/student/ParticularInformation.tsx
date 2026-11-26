@@ -1,6 +1,5 @@
 
 import { Mail, Phone, MapPin, CalendarDays } from "lucide-react";
-import StudentLayout from "../../layouts/StudentLayout";
 
 const student = {
   name: "Shadman Ahnaf",
@@ -33,7 +32,6 @@ const details = [
 
 export default function ParticularInformation() {
   return (
-    <StudentLayout>
       <div className="mx-auto max-w-5xl">
         <div className="mb-7">
           <p className="text-sm font-medium text-blue-700">
@@ -116,6 +114,5 @@ export default function ParticularInformation() {
           </div>
         </div>
       </div>
-    </StudentLayout>
   );
 }
