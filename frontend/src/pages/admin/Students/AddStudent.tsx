@@ -145,27 +145,59 @@ export default function AddStudent() {
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(initialForm);
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const updateField = (name: keyof FormData, value: string) => {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+ const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  setSubmitError("");
 
-    // Demo only: no database or permanent storage is connected yet.
+  try {
+    const existingStudents = JSON.parse(
+      localStorage.getItem("admission-students") || "[]"
+    ) as { id: string }[];
+
+    const duplicate = existingStudents.some(
+      (student) => student.id === form.studentId
+    );
+
+    if (duplicate) {
+      setSubmitError("A student with this Student ID already exists.");
+      return;
+    }
+
+    const { password, ...studentData } = form;
+
+    const newStudent = {
+      ...studentData,
+      id: form.studentId,
+      name: `${form.firstName} ${form.lastName}`.trim(),
+      createdAt: new Date().toISOString(),
+    };
+
+    localStorage.setItem(
+      "admission-students",
+      JSON.stringify([...existingStudents, newStudent])
+    );
+
     setSuccess(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  } catch {
+    setSubmitError("Unable to save the student record. Please try again.");
+  }
+};
 
-  const handleCancel = () => navigate("/admin/students");
+  const handleCancel = () => navigate("/admission/students");
 
   return (
     <div className="mx-auto max-w-[1100px] space-y-6">
       {/* Header */}
       <div className="space-y-3">
         <Link
-          to="/admin/students"
+          to="/admission/students"
           className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#167D8D] focus:outline-none focus:ring-2 focus:ring-[#167D8D] rounded"
         >
           <ArrowLeft size={17} />
@@ -181,7 +213,14 @@ export default function AddStudent() {
           </p>
         </div>
       </div>
-
+      {submitError && (
+  <div
+    role="alert"
+    className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+  >
+    {submitError}
+  </div>
+)}
       {success && (
         <div
           role="status"

@@ -19,7 +19,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
       />
 
       <div className="min-h-screen lg:pl-72">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-blue-100/50 bg-gradient-to-r from-blue-50/80 via-white/75 to-indigo-50/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"

@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -71,11 +71,35 @@ const initialStudents: Student[] = [
 ];
 
 export default function Students() {
-  const [students, setStudents] = useState(initialStudents);
+  const [students, setStudents] = useState<Student[]>(() => {
+  try {
+    const savedStudents = JSON.parse(
+      localStorage.getItem("admission-students") || "[]"
+    ) as Student[];
+
+    const newStudents = savedStudents.filter(
+      (saved) => !initialStudents.some((existing) => existing.id === saved.id)
+    );
+
+    return [...initialStudents, ...newStudents];
+  } catch {
+    return initialStudents;
+  }
+});
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
+useEffect(() => {
+  const registeredStudents = students.filter(
+    (student) =>
+      !initialStudents.some((initial) => initial.id === student.id)
+  );
 
+  localStorage.setItem(
+    "admission-students",
+    JSON.stringify(registeredStudents)
+  );
+}, [students]);
   const filteredStudents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -153,7 +177,7 @@ export default function Students() {
         </div>
 
         <Link
-          to="/admin/students/add"
+          to="/admission/students/add"
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#167D8D] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#126875] focus:outline-none focus:ring-2 focus:ring-[#167D8D] focus:ring-offset-2"
         >
           <Plus size={18} />
@@ -326,7 +350,7 @@ export default function Students() {
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-1">
                       <Link
-                        to={`/admin/students/${student.id}`}
+                        to={`/admission/students/${student.id}`}
                         aria-label={`View ${student.name}`}
                         title="View student"
                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-[#167D8D] focus:outline-none focus:ring-2 focus:ring-[#167D8D]"
@@ -335,7 +359,7 @@ export default function Students() {
                       </Link>
 
                       <Link
-                        to={`/admin/students/${student.id}/edit`}
+                        to={`/admission/students/${student.id}/edit`}
                         aria-label={`Edit ${student.name}`}
                         title="Edit student"
                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-[#167D8D] focus:outline-none focus:ring-2 focus:ring-[#167D8D]"
@@ -412,7 +436,7 @@ export default function Students() {
 
               <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
                 <Link
-                  to={`/admin/students/${student.id}`}
+                  to={`/admission/students/${student.id}`}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#167D8D]"
                 >
                   <Eye size={15} />
@@ -420,7 +444,7 @@ export default function Students() {
                 </Link>
 
                 <Link
-                  to={`/admin/students/${student.id}/edit`}
+                  to={`/admission/students/${student.id}/edit`}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#167D8D]"
                 >
                   <Pencil size={15} />

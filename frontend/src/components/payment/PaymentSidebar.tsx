@@ -8,16 +8,20 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Home", path: "/student/payment", icon: Home },
-  { name: "Transactions", path: "/student/payment/transactions", icon: Receipt },
+  { name: "Home", path: "/student/payments", icon: Home },
+  {
+    name: "Transactions",
+    path: "/student/payments/transactions",
+    icon: Receipt,
+  },
   {
     name: "Other Fee Transactions",
-    path: "/student/payment/other-fee-transactions",
+    path: "/student/payments/other-fee-transactions",
     icon: FileText,
   },
   {
     name: "Tuition Fee Calculation",
-    path: "/student/payment/tuition-fee-calculation",
+    path: "/student/payments/tuition-fee-calculation",
     icon: Calculator,
   },
 ];
@@ -48,7 +52,7 @@ export default function PaymentSidebar() {
           <NavLink
             key={path}
             to={path}
-            end={path === "/student/payment"}
+            end={path === "/student/payments"}
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors ${
                 isActive

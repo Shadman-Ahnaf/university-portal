@@ -1,0 +1,61 @@
+[33mcommit b824942282c24b19b02cb4cebe540700f3939771[m[33m ([m[1;31moffice/dev_shadman_ahnaf[m[33m)[m
+Author: Shadman-Ahnaf <shadman.ahnaf1234@gmail.com>
+Date:   Sat Nov 21 01:18:05 2026 +0600
+
+    Add student portal frontend
+
+ frontend/.gitignore                                |   24 [32m+[m
+ frontend/README.md                                 |   75 [32m+[m
+ frontend/eslint.config.js                          |   32 [32m+[m
+ frontend/index.html                                |   13 [32m+[m
+ frontend/package-lock.json                         | 4065 [32m++++++++++++++++++++[m
+ frontend/package.json                              |   37 [32m+[m
+ frontend/postcss.config.js                         |    7 [32m+[m
+ frontend/public/favicon.svg                        |    1 [32m+[m
+ frontend/public/icons.svg                          |   24 [32m+[m
+ frontend/src/App.css                               |  303 [32m++[m
+ frontend/src/App.tsx                               |   83 [32m+[m
+ frontend/src/assets/hero.png                       |  Bin [31m0[m -> [32m13057[m bytes
+ frontend/src/assets/react.svg                      |    1 [32m+[m
+ frontend/src/assets/vite.svg                       |    1 [32m+[m
+ frontend/src/components/common/Logo.tsx            |   39 [32m+[m
+ frontend/src/components/common/StudentSidebar.tsx  |  138 [32m+[m
+ .../CourseRegistrationSidebar.tsx                  |   84 [32m+[m
+ .../src/components/payment/OnlinePaymentModal.tsx  |  200 [32m+[m
+ frontend/src/components/payment/PaymentSidebar.tsx |   72 [32m+[m
+ frontend/src/components/ui/Badge.tsx               |   26 [32m+[m
+ frontend/src/components/ui/Button.tsx              |   33 [32m+[m
+ frontend/src/components/ui/Card.tsx                |   29 [32m+[m
+ frontend/src/components/ui/Input.tsx               |   36 [32m+[m
+ frontend/src/constants/courseRegistration.ts       |    6 [32m+[m
+ frontend/src/index.css                             |   28 [32m+[m
+ frontend/src/layouts/AuthLayout.tsx                |  102 [32m+[m
+ frontend/src/layouts/CourseRegistrationLayout.tsx  |   58 [32m+[m
+ frontend/src/layouts/PaymentLayout.tsx             |   57 [32m+[m
+ frontend/src/layouts/StudentLayout.tsx             |   80 [32m+[m
+ frontend/src/main.tsx                              |   11 [32m+[m
+ frontend/src/pages/admin/Dashboard.tsx             |    0
+ frontend/src/pages/auth/Login.tsx                  |   86 [32m+[m
+ .../pages/course-registration/CompletedCourses.tsx |  225 [32m++[m
+ .../pages/course-registration/CourseEnrollment.tsx |  646 [32m++++[m
+ .../pages/course-registration/CourseSchedule.tsx   |  136 [32m+[m
+ .../pages/course-registration/EnrolledCourses.tsx  |  401 [32m++[m
+ .../src/pages/course-registration/FacultyLists.tsx |  106 [32m+[m
+ .../src/pages/payment/OtherFeeTransactions.tsx     |  188 [32m+[m
+ frontend/src/pages/payment/PaymentHome.tsx         |  160 [32m+[m
+ frontend/src/pages/payment/Transactions.tsx        |  135 [32m+[m
+ frontend/src/pages/student/BusSchedule.tsx         |  284 [32m++[m
+ frontend/src/pages/student/CISForm.tsx             |  294 [32m++[m
+ frontend/src/pages/student/ClassRoutine.tsx        |   96 [32m+[m
+ frontend/src/pages/student/CompletedCourses.tsx    |  176 [32m+[m
+ frontend/src/pages/student/Dashboard.tsx           |  161 [32m+[m
+ frontend/src/pages/student/ExamRoutine.tsx         |   96 [32m+[m
+ .../src/pages/student/ParticularInformation.tsx    |  121 [32m+[m
+ frontend/src/pages/student/SemesterResults.tsx     |  251 [32m++[m
+ frontend/src/pages/student/StudentModule.tsx       |   54 [32m+[m
+ frontend/tailwind.config.js                        |   32 [32m+[m
+ frontend/tsconfig.app.json                         |   26 [32m+[m
+ frontend/tsconfig.json                             |    7 [32m+[m
+ frontend/tsconfig.node.json                        |   23 [32m+[m
+ frontend/vite.config.ts                            |    7 [32m+[m
+ 54 files changed, 9376 insertions(+)
