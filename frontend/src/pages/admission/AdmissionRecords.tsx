@@ -12,6 +12,15 @@ interface AdmissionRecord {
   status: "Completed" | "Pending";
 }
 
+interface RegisteredStudent {
+  id: string;
+  name: string;
+  program: string;
+  department: string;
+  admissionTerm: string;
+  admissionDate: string;
+}
+
 const initialRecords: AdmissionRecord[] = [
   {
     id: "2026-001",
@@ -43,7 +52,37 @@ const initialRecords: AdmissionRecord[] = [
 ];
 
 export default function AdmissionRecords() {
-  const [records] = useState(initialRecords);
+  const [records] = useState<AdmissionRecord[]>(() => {
+    try {
+      const savedStudents = JSON.parse(
+        localStorage.getItem("admission-students") || "[]"
+      ) as RegisteredStudent[];
+
+      const registeredRecords: AdmissionRecord[] = savedStudents.map(
+        (student) => ({
+          id: student.id,
+          name: student.name,
+          program: student.program,
+          department: student.department,
+          admissionTerm: student.admissionTerm,
+          admissionDate: student.admissionDate,
+          status: "Completed",
+        })
+      );
+
+      const existingIds = new Set(initialRecords.map((record) => record.id));
+
+      return [
+        ...initialRecords,
+        ...registeredRecords.filter(
+          (record) => !existingIds.has(record.id)
+        ),
+      ];
+    } catch {
+      return initialRecords;
+    }
+  });
+
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 
@@ -130,6 +169,7 @@ export default function AdmissionRecords() {
                 <th className="px-5 py-4 text-right">Action</th>
               </tr>
             </thead>
+
             <tbody className="divide-y divide-slate-100">
               {filteredRecords.map((record) => (
                 <tr key={record.id} className="hover:bg-slate-50">
@@ -137,7 +177,9 @@ export default function AdmissionRecords() {
                     {record.id}
                   </td>
                   <td className="px-5 py-4">
-                    <p className="font-medium text-slate-800">{record.name}</p>
+                    <p className="font-medium text-slate-800">
+                      {record.name}
+                    </p>
                     <p className="mt-1 text-xs text-slate-500">
                       {record.department}
                     </p>
@@ -204,7 +246,9 @@ export default function AdmissionRecords() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-500">{record.department}</p>
+              <p className="text-xs text-slate-500">
+                {record.department}
+              </p>
             </div>
           ))}
         </div>

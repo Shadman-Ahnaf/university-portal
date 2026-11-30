@@ -6,8 +6,8 @@ import {
   UserPlus,
   X,
   GraduationCap,
+  ClipboardList,
 } from "lucide-react";
-
 interface AdmissionSidebarProps {
   isOpen: boolean;
   onClose: () => void;
@@ -17,8 +17,8 @@ const navigation = [
   { label: "Dashboard", path: "/admission", icon: LayoutDashboard, end: true },
   { label: "Student Directory", path: "/admission/students", icon: Users },
   { label: "Register Student", path: "/admission/students/add", icon: UserPlus },
+  { label: "Admission Records", path: "/admission/records", icon: ClipboardList },
 ];
-
 export default function AdmissionSidebar({
   isOpen,
   onClose,

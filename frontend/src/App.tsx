@@ -34,6 +34,22 @@ import Departments from "./pages/admin/Departments";
 import Courses from "./pages/admin/Courses/Courses";
 import AddCourse from "./pages/admin/Courses/AddCourse";
 import AdmissionRecords from "./pages/admission/AdmissionRecords";
+import StudentDetails from "./pages/admission/StudentDetails";
+import DepartmentAdminLayout from "./components/department-admin/DepartmentAdminLayout";
+import DepartmentAdminDashboard from "./pages/department-admin/Dashboard";
+import DepartmentCourses from "./pages/department-admin/Courses";
+import DepartmentFaculty from "./pages/department-admin/Faculty";
+import DepartmentStudents from "./pages/department-admin/Students";
+import CourseAssignments from "./pages/department-admin/CourseAssignments";
+import AcademicOverview from "./pages/department-admin/AcademicOverview";
+import FinanceLayout from "./components/finance/FinanceLayout";
+import FinanceDashboard from "./pages/finance/Dashboard";
+import FeeStructure from "./pages/finance/FeeStructure";
+import FacultyLayout from "./components/faculty/FacultyLayout";
+import FacultyDashboard from "./pages/faculty/Dashboard";
+import FacultyCourses from "./pages/faculty/Courses";
+import FacultyStudents from "./pages/faculty/Students";
+import FacultyResults from "./pages/faculty/Results";
 function App() {
   return (
     <BrowserRouter>
@@ -99,6 +115,8 @@ function App() {
           {/* Other existing student modules */}
           <Route path=":module" element={<StudentModule />} />
         </Route>
+
+
 <Route path="/admin" element={<AdminLayout />}>
   <Route index element={<AdminDashboard />} />
   <Route path="users" element={<UserManagement />} />
@@ -118,7 +136,27 @@ function App() {
   <Route index element={<AdmissionDashboard />} />
   <Route path="students" element={<Students />} />
   <Route path="students/add" element={<AddStudent />} />
+  <Route path="students/:studentId" element={<StudentDetails />} />
   <Route path="records" element={<AdmissionRecords />} />
+</Route>\
+<Route path="/department-admin" element={<DepartmentAdminLayout />}>
+  <Route index element={<DepartmentAdminDashboard />} />
+  <Route path="students" element={<DepartmentStudents />} />
+  <Route path="faculty" element={<DepartmentFaculty />} />
+  <Route path="courses" element={<DepartmentCourses />} />
+  <Route path="course-assignments" element={<CourseAssignments />} />
+  <Route path="academic-overview" element={<AcademicOverview />} />
+</Route>
+<Route path="/finance" element={<FinanceLayout />}>
+  <Route index element={<FinanceDashboard />} />
+  <Route index element={<FinanceDashboard />} />
+  <Route path="fee-structure" element={<FeeStructure />} />
+</Route>
+<Route path="/faculty" element={<FacultyLayout />}>
+  <Route index element={<FacultyDashboard />} />
+  <Route path="courses" element={<FacultyCourses />} />
+  <Route path="students" element={<FacultyStudents />} />
+  <Route path="results" element={<FacultyResults />} />
 </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
