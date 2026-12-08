@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Bell, Menu, GraduationCap } from "lucide-react";
+import { Bell, Menu, GraduationCap, LogOut } from "lucide-react";
+import { router } from "@inertiajs/react";
 import AdmissionSidebar from "../components/admission/AdmissionSidebar";
 export default function AdmissionLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -48,12 +49,14 @@ export default function AdmissionLayout() {
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DCEEF2] text-[#167D8D]">
                 <GraduationCap size={20} />
               </div>
-              <div className="hidden sm:block">
-                <p className="text-sm font-semibold text-slate-800">
-                  Admission Officer
-                </p>
-                <p className="text-xs text-slate-500">Admissions</p>
-              </div>
+<button
+  type="button"
+  onClick={() => router.post("/logout")}
+  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700"
+>
+  <LogOut size={17} />
+  <span className="hidden sm:inline">Logout</span>
+</button>
             </div>
           </div>
         </header>

@@ -1,9 +1,13 @@
 import { Outlet } from "react-router-dom";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import AdminSidebar from "./AdminSidebar";
 import AdminTopbar from "./AdminTopbar";
 
-export default function AdminLayout() {
+interface AdminLayoutProps {
+  children?: ReactNode;
+}
+
+export default function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
@@ -14,12 +18,10 @@ export default function AdminLayout() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <AdminTopbar
-          onMenuClick={() => setIsSidebarOpen(true)}
-        />
+        <AdminTopbar onMenuClick={() => setIsSidebarOpen(true)} />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <Outlet />
+          {children ?? <Outlet />}
         </main>
       </div>
     </div>

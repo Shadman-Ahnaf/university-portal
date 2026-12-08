@@ -1,4 +1,41 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@keyframes arkFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arkFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(4deg);
+    }
+}
+
+.ark-fade-up {
+    animation: arkFadeUp 0.7s ease-out both;
+}
+
+.ark-delay-1 {
+    animation-delay: 0.15s;
+}
+
+.ark-float {
+    animation: arkFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ark-fade-up,
+    .ark-float {
+        animation: none;
+    }
+}

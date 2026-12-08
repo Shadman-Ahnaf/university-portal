@@ -17,7 +17,6 @@ class DemoAccountsSeeder extends Seeder
             ['name' => 'Admission Officer', 'email' => 'admission@university.test', 'role' => 'admission_officer'],
             ['name' => 'Finance Officer', 'email' => 'finance@university.test', 'role' => 'finance_officer'],
             ['name' => 'Instructor', 'email' => 'instructor@university.test', 'role' => 'instructor'],
-            ['name' => 'Student', 'email' => 'student@university.test', 'role' => 'student'],
         ];
 
         foreach ($accounts as $account) {
@@ -34,6 +33,6 @@ class DemoAccountsSeeder extends Seeder
             );
         }
 
-        $this->command->info('Six demo accounts created successfully.');
+        $this->command->info('Five stuff accounts created successfully.');
     }
 }

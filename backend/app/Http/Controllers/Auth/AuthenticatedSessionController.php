@@ -9,11 +9,31 @@ use Inertia\Inertia;
 
 class AuthenticatedSessionController extends Controller
 {
-    public function create()
-    {
-        return Inertia::render('Auth/Login');
+public function create()
+{
+    if (Auth::check()) {
+        $user = Auth::user();
+
+        $dashboards = [
+            'super_admin' => '/admin',
+            'department_admin' => '/department-admin',
+            'admission_officer' => '/admission',
+            'finance_officer' => '/finance',
+            'instructor' => '/faculty',
+            'student' => '/student',
+        ];
+
+        $role = $user->role?->name;
+
+        if ($user->is_active && isset($dashboards[$role])) {
+            return redirect($dashboards[$role]);
+        }
+
+        Auth::logout();
     }
 
+    return Inertia::render('Auth/Login');
+}
     public function store(Request $request)
     {
         $credentials = $request->validate([

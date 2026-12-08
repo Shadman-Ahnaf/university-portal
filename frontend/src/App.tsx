@@ -1,7 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes, Outlet } from "react-router-dom";
 
 import Login from "./pages/auth/Login";
-import UserManagement from "./pages/admin/UserManagement";
+
+
 import StudentLayout from "./layouts/StudentLayout";
 import Dashboard from "./pages/student/Dashboard";
 import StudentModule from "./pages/student/StudentModule";
@@ -12,39 +13,54 @@ import ExamRoutine from "./pages/student/ExamRoutine";
 import BusSchedule from "./pages/student/BusSchedule";
 import CompletedCourses from "./pages/student/CompletedCourses";
 import CISForm from "./pages/student/CISForm";
-import Results from "./pages/admin/Results/Results";
+
+
 import CourseRegistrationCompletedCourses from "./pages/course-registration/CompletedCourses";
 import FacultyLists from "./pages/course-registration/FacultyLists";
 import CourseSchedule from "./pages/course-registration/CourseSchedule";
 import CourseEnrollment from "./pages/course-registration/CourseEnrollment";
 import EnrolledCourses from "./pages/course-registration/EnrolledCourses";
-import AdmissionLayout from "./layouts/AdmissionLayout";
-import AdmissionDashboard from "./pages/admission/Dashboard";
+
+
 import PaymentHome from "./pages/payment/PaymentHome";
 import Transactions from "./pages/payment/Transactions";
 import OtherFeeTransactions from "./pages/payment/OtherFeeTransactions";
-import AddFaculty from "./pages/admin/AddFaculty";
-import AddDepartment from "./pages/admin/AddDepartment";
+
+
 import AdminLayout from "./components/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard";
+import UserManagement from "./pages/admin/UserManagement";
 import Students from "./pages/admin/Students/Students";
 import AddStudent from "./pages/admin/Students/AddStudent";
+import Results from "./pages/admin/Results/Results";
 import Faculty from "./pages/admin/Faculty";
+import AddFaculty from "./pages/admin/AddFaculty";
 import Departments from "./pages/admin/Departments";
+import AddDepartment from "./pages/admin/AddDepartment";
 import Courses from "./pages/admin/Courses/Courses";
 import AddCourse from "./pages/admin/Courses/AddCourse";
-import AdmissionRecords from "./pages/admission/AdmissionRecords";
-import StudentDetails from "./pages/admission/StudentDetails";
+
+
 import DepartmentAdminLayout from "./components/department-admin/DepartmentAdminLayout";
 import DepartmentAdminDashboard from "./pages/department-admin/Dashboard";
-import DepartmentCourses from "./pages/department-admin/Courses";
-import DepartmentFaculty from "./pages/department-admin/Faculty";
 import DepartmentStudents from "./pages/department-admin/Students";
+import DepartmentFaculty from "./pages/department-admin/Faculty";
+import DepartmentCourses from "./pages/department-admin/Courses";
 import CourseAssignments from "./pages/department-admin/CourseAssignments";
 import AcademicOverview from "./pages/department-admin/AcademicOverview";
+
+
+import AdmissionLayout from "./layouts/AdmissionLayout";
+import AdmissionDashboard from "./pages/admission/Dashboard";
+import AdmissionRecords from "./pages/admission/AdmissionRecords";
+import StudentDetails from "./pages/admission/StudentDetails";
+
+
 import FinanceLayout from "./components/finance/FinanceLayout";
 import FinanceDashboard from "./pages/finance/Dashboard";
 import FeeStructure from "./pages/finance/FeeStructure";
+
+
 import FacultyLayout from "./components/faculty/FacultyLayout";
 import FacultyDashboard from "./pages/faculty/Dashboard";
 import FacultyCourses from "./pages/faculty/Courses";

@@ -14,25 +14,31 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->name('logout');
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
-    Route::get('/admin', fn () => Inertia::render('Dashboard/Index', ['role' => 'Super Admin']));
+    Route::get('/admin/{path?}', fn () => Inertia::render('Admin/Dashboard'))
+        ->where('path', '.*');
 });
 
 Route::middleware(['auth', 'role:department_admin'])->group(function () {
-    Route::get('/department-admin', fn () => Inertia::render('Dashboard/Index', ['role' => 'Department Admin']));
+    Route::get('/department-admin/{path?}', fn () => Inertia::render('DepartmentAdmin/Dashboard'))
+        ->where('path', '.*');
 });
 
 Route::middleware(['auth', 'role:admission_officer'])->group(function () {
-    Route::get('/admission', fn () => Inertia::render('Dashboard/Index', ['role' => 'Admission Officer']));
+    Route::get('/admission/{path?}', fn () => Inertia::render('Admission/Dashboard'))
+        ->where('path', '.*');
 });
 
 Route::middleware(['auth', 'role:finance_officer'])->group(function () {
-    Route::get('/finance', fn () => Inertia::render('Dashboard/Index', ['role' => 'Finance Officer']));
+    Route::get('/finance/{path?}', fn () => Inertia::render('Finance/Dashboard'))
+        ->where('path', '.*');
 });
 
 Route::middleware(['auth', 'role:instructor'])->group(function () {
-    Route::get('/faculty', fn () => Inertia::render('Dashboard/Index', ['role' => 'Instructor']));
+    Route::get('/faculty/{path?}', fn () => Inertia::render('Faculty/Dashboard'))
+        ->where('path', '.*');
 });
 
 Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('/student', fn () => Inertia::render('Dashboard/Index', ['role' => 'Student']));
+    Route::get('/student/{path?}', fn () => Inertia::render('Student/Dashboard'))
+        ->where('path', '.*');
 });

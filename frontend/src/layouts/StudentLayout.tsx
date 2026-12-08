@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Menu, Bell, ChevronDown } from "lucide-react";
+import { Menu, Bell, ChevronDown, LogOut } from "lucide-react";
+import { router } from "@inertiajs/react";
 import StudentSidebar from "../components/common/StudentSidebar";
 
 interface StudentLayoutProps {
@@ -56,13 +57,22 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
               </div>
 
               <div className="hidden sm:block">
-                <p className="text-xs font-semibold text-slate-800">
-                  Student Name
-                </p>
-                <p className="text-[11px] text-slate-500">Student</p>
-              </div>
+  <p className="text-xs font-semibold text-slate-800">
+    Student Name
+  </p>
+  <p className="text-[11px] text-slate-500">Student</p>
+</div>
 
-              <ChevronDown size={15} className="hidden text-slate-400 sm:block" />
+<ChevronDown size={15} className="hidden text-slate-400 sm:block" />
+
+<button
+  type="button"
+  onClick={() => router.post("/logout")}
+  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700"
+>
+  <LogOut size={17} />
+  <span className="hidden sm:inline">Logout</span>
+</button>
             </div>
           </div>
         </header>

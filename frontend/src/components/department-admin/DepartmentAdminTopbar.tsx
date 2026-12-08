@@ -1,6 +1,6 @@
 
-import { Bell, Menu, Building2 } from "lucide-react";
-
+import { Bell, Menu, Building2, LogOut } from "lucide-react";
+import { router } from "@inertiajs/react";
 interface DepartmentAdminTopbarProps {
   onMenuClick: () => void;
 }
@@ -51,6 +51,14 @@ export default function DepartmentAdminTopbar({
             </p>
             <p className="text-xs text-slate-500">Department Access</p>
           </div>
+          <button
+  type="button"
+  onClick={() => router.post("/logout")}
+  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700"
+>
+  <LogOut size={17} />
+  <span className="hidden sm:inline">Logout</span>
+</button>
         </div>
       </div>
     </header>
