@@ -19,7 +19,10 @@ class AdmissionRecord extends Model
         'reviewed_by',
         'remarks',
     ];
-
+    public function applicantUser(): BelongsTo
+{
+    return $this->belongsTo(User::class, 'applicant_email', 'email');
+}
     protected function casts(): array
     {
         return [

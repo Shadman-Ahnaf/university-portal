@@ -3,7 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-
+use App\Http\Controllers\AdmissionStudentController;
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
@@ -23,9 +23,14 @@ Route::middleware(['auth', 'role:department_admin'])->group(function () {
         ->where('path', '.*');
 });
 
+
+
 Route::middleware(['auth', 'role:admission_officer'])->group(function () {
-    Route::get('/admission/{path?}', fn () => Inertia::render('Admission/Dashboard'))
+    Route::get('/admission/{path?}', [AdmissionStudentController::class, 'index'])
         ->where('path', '.*');
+
+    Route::post('/admission/students', [AdmissionStudentController::class, 'store'])
+        ->name('admission.students.store');
 });
 
 Route::middleware(['auth', 'role:finance_officer'])->group(function () {

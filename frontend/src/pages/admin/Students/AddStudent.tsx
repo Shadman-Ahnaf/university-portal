@@ -1,6 +1,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { router } from "@inertiajs/react";
 import {
   ArrowLeft,
   UserRound,
@@ -8,6 +9,35 @@ import {
   LockKeyhole,
   Save,
 } from "lucide-react";
+
+type Department = {
+  id: number;
+  name: string;
+  code: string;
+};
+
+type Program = {
+  id: number;
+  department_id: number;
+  name: string;
+  code: string;
+};
+
+type Semester = {
+  id: number;
+  name: string;
+  term_number: number;
+  academic_year: {
+    id: number;
+    name: string;
+  } | null;
+};
+
+type Props = {
+  departments: Department[];
+  programs: Program[];
+  semesters: Semester[];
+};
 
 type FormData = {
   studentId: string;
@@ -23,8 +53,6 @@ type FormData = {
   program: string;
   admissionDate: string;
   admissionTerm: string;
-  level: string;
-  semester: string;
   username: string;
   password: string;
   status: string;
@@ -44,8 +72,6 @@ const initialForm: FormData = {
   program: "",
   admissionDate: "",
   admissionTerm: "",
-  level: "",
-  semester: "",
   username: "",
   password: "",
   status: "Active",
@@ -141,64 +167,82 @@ function Field({
   );
 }
 
-export default function AddStudent() {
+export default function AddStudent({
+  departments,
+  programs,
+  semesters,
+}: Props) {
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(initialForm);
   const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const [processing, setProcessing] = useState(false);
+
+  const availablePrograms = programs.filter(
+    (program) => String(program.department_id) === form.department
+  );
 
   const updateField = (name: keyof FormData, value: string) => {
-    setForm((current) => ({ ...current, [name]: value }));
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+      ...(name === "department" ? { program: "" } : {}),
+    }));
+
+    setSubmitError("");
+    setValidationErrors([]);
   };
 
- const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  setSubmitError("");
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitError("");
+    setValidationErrors([]);
+    setProcessing(true);
 
-  try {
-    const existingStudents = JSON.parse(
-      localStorage.getItem("admission-students") || "[]"
-    ) as { id: string }[];
-
-    const duplicate = existingStudents.some(
-      (student) => student.id === form.studentId
+    router.post(
+      "/admission/students",
+      {
+        student_number: form.studentId,
+        first_name: form.firstName,
+        last_name: form.lastName,
+        date_of_birth: form.dateOfBirth,
+        gender: form.gender,
+        phone: form.phone,
+        email: form.email,
+        present_address: form.presentAddress,
+        permanent_address: form.permanentAddress,
+        program_id: form.program,
+        admission_date: form.admissionDate,
+        admission_semester_id: form.admissionTerm,
+        username: form.username,
+        password: form.password,
+        status: form.status,
+      },
+      {
+        preserveScroll: true,
+        onSuccess: () => {
+          setSuccess(true);
+          setForm(initialForm);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        onError: (errors: Record<string, string>) => {
+          setValidationErrors(Object.values(errors).map(String));
+          setSubmitError("Please correct the highlighted submission errors.");
+        },
+        onFinish: () => setProcessing(false),
+      }
     );
-
-    if (duplicate) {
-      setSubmitError("A student with this Student ID already exists.");
-      return;
-    }
-
-    const { password, ...studentData } = form;
-
-    const newStudent = {
-      ...studentData,
-      id: form.studentId,
-      name: `${form.firstName} ${form.lastName}`.trim(),
-      createdAt: new Date().toISOString(),
-    };
-
-    localStorage.setItem(
-      "admission-students",
-      JSON.stringify([...existingStudents, newStudent])
-    );
-
-    setSuccess(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch {
-    setSubmitError("Unable to save the student record. Please try again.");
-  }
-};
+  };
 
   const handleCancel = () => navigate("/admission/students");
 
   return (
     <div className="mx-auto max-w-[1100px] space-y-6">
-      {/* Header */}
       <div className="space-y-3">
         <Link
           to="/admission/students"
-          className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#167D8D] focus:outline-none focus:ring-2 focus:ring-[#167D8D] rounded"
+          className="inline-flex min-h-9 items-center gap-2 rounded text-sm font-medium text-slate-500 hover:text-[#167D8D] focus:outline-none focus:ring-2 focus:ring-[#167D8D]"
         >
           <ArrowLeft size={17} />
           Back to Students
@@ -213,14 +257,23 @@ export default function AddStudent() {
           </p>
         </div>
       </div>
+
       {submitError && (
-  <div
-    role="alert"
-    className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-  >
-    {submitError}
-  </div>
-)}
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        >
+          <p>{submitError}</p>
+          {validationErrors.length > 0 && (
+            <ul className="mt-2 list-inside list-disc space-y-1">
+              {validationErrors.map((error, index) => (
+                <li key={index}>{error}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {success && (
         <div
           role="status"
@@ -228,16 +281,16 @@ export default function AddStudent() {
         >
           <div>
             <p className="font-semibold text-emerald-800">
-              Form submitted successfully
+              Student registered successfully
             </p>
             <p className="mt-1 text-sm text-emerald-700">
-              This is a frontend demo. The student has not been saved to a database.
+              The student account and profile have been saved to the database.
             </p>
           </div>
           <button
             type="button"
             onClick={handleCancel}
-            className="min-h-10 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+            className="min-h-10 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800"
           >
             Back to Students
           </button>
@@ -245,46 +298,16 @@ export default function AddStudent() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Personal information */}
         <FormSection
           title="Personal Information"
           description="Student's basic identity and contact details"
           icon={UserRound}
         >
-          <Field
-            label="First Name"
-            name="firstName"
-            value={form.firstName}
-            onChange={updateField}
-            placeholder="Enter first name"
-            required
-          />
+          <Field label="First Name" name="firstName" value={form.firstName} onChange={updateField} placeholder="Enter first name" required />
+          <Field label="Last Name" name="lastName" value={form.lastName} onChange={updateField} placeholder="Enter last name" required />
+          <Field label="Date of Birth" name="dateOfBirth" type="date" value={form.dateOfBirth} onChange={updateField} required />
 
-          <Field
-            label="Last Name"
-            name="lastName"
-            value={form.lastName}
-            onChange={updateField}
-            placeholder="Enter last name"
-            required
-          />
-
-          <Field
-            label="Date of Birth"
-            name="dateOfBirth"
-            type="date"
-            value={form.dateOfBirth}
-            onChange={updateField}
-            required
-          />
-
-          <Field
-            label="Gender"
-            name="gender"
-            value={form.gender}
-            onChange={updateField}
-            required
-          >
+          <Field label="Gender" name="gender" value={form.gender} onChange={updateField} required>
             <option value="">Select gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
@@ -292,198 +315,87 @@ export default function AddStudent() {
             <option value="Prefer not to say">Prefer not to say</option>
           </Field>
 
-          <Field
-            label="Phone Number"
-            name="phone"
-            type="tel"
-            value={form.phone}
-            onChange={updateField}
-            placeholder="+8801XXXXXXXXX"
-            required
-          />
-
-          <Field
-            label="Email Address"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={updateField}
-            placeholder="student@example.com"
-            required
-          />
+          <Field label="Phone Number" name="phone" type="tel" value={form.phone} onChange={updateField} placeholder="+8801XXXXXXXXX" required />
+          <Field label="Email Address" name="email" type="email" value={form.email} onChange={updateField} placeholder="student@example.com" required />
 
           <div className="sm:col-span-2">
-            <Field
-              label="Present Address"
-              name="presentAddress"
-              value={form.presentAddress}
-              onChange={updateField}
-              placeholder="Enter present address"
-              required
-            />
+            <Field label="Present Address" name="presentAddress" value={form.presentAddress} onChange={updateField} placeholder="Enter present address" required />
           </div>
 
           <div className="sm:col-span-2">
-            <Field
-              label="Permanent Address"
-              name="permanentAddress"
-              value={form.permanentAddress}
-              onChange={updateField}
-              placeholder="Enter permanent address"
-            />
+            <Field label="Permanent Address" name="permanentAddress" value={form.permanentAddress} onChange={updateField} placeholder="Enter permanent address" />
           </div>
         </FormSection>
 
-        {/* Academic information */}
         <FormSection
           title="Academic Information"
           description="Admission and academic placement"
           icon={GraduationCap}
         >
-          <Field
-            label="Student ID"
-            name="studentId"
-            value={form.studentId}
-            onChange={updateField}
-            placeholder="e.g. 26103001"
-            required
-          />
+          <Field label="Student ID" name="studentId" value={form.studentId} onChange={updateField} placeholder="e.g. 26103001" required />
 
-          <Field
-            label="Department"
-            name="department"
-            value={form.department}
-            onChange={updateField}
-            required
-          >
+          <Field label="Department" name="department" value={form.department} onChange={updateField} required>
             <option value="">Select department</option>
-            <option value="CSE">Computer Science & Engineering</option>
-            <option value="EEE">Electrical & Electronic Engineering</option>
-            <option value="Civil">Civil Engineering</option>
-            <option value="BBA">Business Administration</option>
-          </Field>
-
-          <Field
-            label="Program"
-            name="program"
-            value={form.program}
-            onChange={updateField}
-            required
-          >
-            <option value="">Select program</option>
-            <option value="BSc in CSE">BSc in CSE</option>
-            <option value="BSc in EEE">BSc in EEE</option>
-            <option value="BSc in Civil Engineering">BSc in Civil Engineering</option>
-            <option value="BBA">BBA</option>
-          </Field>
-
-          <Field
-            label="Admission Date"
-            name="admissionDate"
-            type="date"
-            value={form.admissionDate}
-            onChange={updateField}
-            required
-          />
-
-          <Field
-            label="Admission Term"
-            name="admissionTerm"
-            value={form.admissionTerm}
-            onChange={updateField}
-            required
-          >
-            <option value="">Select admission term</option>
-            <option value="Spring 2026">Spring 2026</option>
-            <option value="Summer 2026">Summer 2026</option>
-            <option value="Fall 2026">Fall 2026</option>
-            <option value="Spring 2027">Spring 2027</option>
-          </Field>
-
-          <Field
-            label="Current Level"
-            name="level"
-            value={form.level}
-            onChange={updateField}
-            required
-          >
-            <option value="">Select level</option>
-            {[1, 2, 3, 4].map((level) => (
-              <option key={level} value={String(level)}>
-                Level {level}
+            {departments.map((department) => (
+              <option key={department.id} value={String(department.id)}>
+                {department.name}
               </option>
             ))}
           </Field>
 
-          <Field
-            label="Current Semester"
-            name="semester"
-            value={form.semester}
-            onChange={updateField}
-            required
-          >
-            <option value="">Select semester</option>
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((semester) => (
-              <option key={semester} value={String(semester)}>
-                Semester {semester}
+          <Field label="Program" name="program" value={form.program} onChange={updateField} required>
+            <option value="">Select program</option>
+            {availablePrograms.map((program) => (
+              <option key={program.id} value={String(program.id)}>
+                {program.name}
+              </option>
+            ))}
+          </Field>
+
+          <Field label="Admission Date" name="admissionDate" type="date" value={form.admissionDate} onChange={updateField} required />
+
+          <Field label="Admission Term" name="admissionTerm" value={form.admissionTerm} onChange={updateField} required>
+            <option value="">Select admission term</option>
+            {semesters.map((semester) => (
+              <option key={semester.id} value={String(semester.id)}>
+                {semester.name} {semester.academic_year?.name ?? ""}
               </option>
             ))}
           </Field>
         </FormSection>
 
-        {/* Account information */}
         <FormSection
           title="Account Information"
           description="Login credentials for the student portal"
           icon={LockKeyhole}
         >
-          <Field
-            label="Username"
-            name="username"
-            value={form.username}
-            onChange={updateField}
-            placeholder="Enter login username"
-            required
-          />
+          <Field label="Username" name="username" value={form.username} onChange={updateField} placeholder="Enter login username" required />
 
-          <Field
-            label="Temporary Password"
-            name="password"
-            type="password"
-            value={form.password}
-            onChange={updateField}
-            placeholder="Set temporary password"
-            required
-          />
+          <Field label="Temporary Password" name="password" type="password" value={form.password} onChange={updateField} placeholder="Set temporary password" required />
 
-          <Field
-            label="Account Status"
-            name="status"
-            value={form.status}
-            onChange={updateField}
-            required
-          >
+          <Field label="Account Status" name="status" value={form.status} onChange={updateField} required>
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
           </Field>
         </FormSection>
 
-        {/* Actions */}
         <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-200 pt-5 sm:flex-row">
           <button
             type="button"
             onClick={handleCancel}
-            className="min-h-11 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#167D8D] focus:ring-offset-2"
+            disabled={processing}
+            className="min-h-11 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
           >
             Cancel
           </button>
 
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#167D8D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#126875] focus:outline-none focus:ring-2 focus:ring-[#167D8D] focus:ring-offset-2"
+            disabled={processing}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#167D8D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#126875] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save size={17} />
-            Create Student
+            {processing ? "Creating..." : "Create Student"}
           </button>
         </div>
       </form>

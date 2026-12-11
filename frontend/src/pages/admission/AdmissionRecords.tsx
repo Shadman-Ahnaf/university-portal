@@ -1,9 +1,9 @@
-
 import { useMemo, useState } from "react";
 import { Search, ClipboardList, Eye, Filter } from "lucide-react";
 
 interface AdmissionRecord {
   id: string;
+  applicationNumber: string;
   name: string;
   program: string;
   department: string;
@@ -12,79 +12,15 @@ interface AdmissionRecord {
   status: "Completed" | "Pending";
 }
 
-interface RegisteredStudent {
-  id: string;
-  name: string;
-  program: string;
-  department: string;
-  admissionTerm: string;
-  admissionDate: string;
+interface Props {
+  records: AdmissionRecord[];
 }
 
-const initialRecords: AdmissionRecord[] = [
-  {
-    id: "2026-001",
-    name: "Ahmed Rahman",
-    program: "BCSE",
-    department: "Computer Science",
-    admissionTerm: "Fall 2026",
-    admissionDate: "2026-11-20",
-    status: "Completed",
-  },
-  {
-    id: "2026-002",
-    name: "Nusrat Jahan",
-    program: "BBA",
-    department: "Business Administration",
-    admissionTerm: "Fall 2026",
-    admissionDate: "2026-11-21",
-    status: "Pending",
-  },
-  {
-    id: "2026-003",
-    name: "Tanvir Hasan",
-    program: "BEEE",
-    department: "Electrical Engineering",
-    admissionTerm: "Fall 2026",
-    admissionDate: "2026-11-22",
-    status: "Completed",
-  },
-];
-
-export default function AdmissionRecords() {
-  const [records] = useState<AdmissionRecord[]>(() => {
-    try {
-      const savedStudents = JSON.parse(
-        localStorage.getItem("admission-students") || "[]"
-      ) as RegisteredStudent[];
-
-      const registeredRecords: AdmissionRecord[] = savedStudents.map(
-        (student) => ({
-          id: student.id,
-          name: student.name,
-          program: student.program,
-          department: student.department,
-          admissionTerm: student.admissionTerm,
-          admissionDate: student.admissionDate,
-          status: "Completed",
-        })
-      );
-
-      const existingIds = new Set(initialRecords.map((record) => record.id));
-
-      return [
-        ...initialRecords,
-        ...registeredRecords.filter(
-          (record) => !existingIds.has(record.id)
-        ),
-      ];
-    } catch {
-      return initialRecords;
-    }
-  });
-
+export default function AdmissionRecords({ records }: Props) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+
+  // Keep your existing filteredRecords, summary counts, and JSX below.
 
   const filteredRecords = useMemo(() => {
     return records.filter((record) => {

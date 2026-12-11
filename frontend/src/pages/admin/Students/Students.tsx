@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -21,85 +21,26 @@ type Student = {
   admissionTerm: string;
   status: "Active" | "Inactive";
 };
+type Department = {
+  id: number;
+  name: string;
+  code: string;
+};
 
-const initialStudents: Student[] = [
-  {
-    id: "26103001",
-    name: "Rahim Ahmed",
-    email: "rahim@example.com",
-    department: "CSE",
-    program: "BSc in CSE",
-    admissionTerm: "Fall 2026",
-    status: "Active",
-  },
-  {
-    id: "26103002",
-    name: "Nusrat Jahan",
-    email: "nusrat@example.com",
-    department: "CSE",
-    program: "BSc in CSE",
-    admissionTerm: "Fall 2026",
-    status: "Active",
-  },
-  {
-    id: "26104001",
-    name: "Tanvir Hasan",
-    email: "tanvir@example.com",
-    department: "EEE",
-    program: "BSc in EEE",
-    admissionTerm: "Fall 2026",
-    status: "Inactive",
-  },
-  {
-    id: "26105001",
-    name: "Sadia Islam",
-    email: "sadia@example.com",
-    department: "BBA",
-    program: "BBA",
-    admissionTerm: "Spring 2026",
-    status: "Active",
-  },
-  {
-    id: "26106001",
-    name: "Fahim Rahman",
-    email: "fahim@example.com",
-    department: "Civil",
-    program: "BSc in Civil Engineering",
-    admissionTerm: "Spring 2026",
-    status: "Active",
-  },
-];
+type Props = {
+  students: Student[];
+  departments: Department[];
+};
 
-export default function Students() {
-  const [students, setStudents] = useState<Student[]>(() => {
-  try {
-    const savedStudents = JSON.parse(
-      localStorage.getItem("admission-students") || "[]"
-    ) as Student[];
-
-    const newStudents = savedStudents.filter(
-      (saved) => !initialStudents.some((existing) => existing.id === saved.id)
-    );
-
-    return [...initialStudents, ...newStudents];
-  } catch {
-    return initialStudents;
-  }
-});
+export default function Students({
+  students: databaseStudents,
+  departments,
+}: Props) {
+  const [students, setStudents] = useState<Student[]>(databaseStudents);
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
-useEffect(() => {
-  const registeredStudents = students.filter(
-    (student) =>
-      !initialStudents.some((initial) => initial.id === student.id)
-  );
 
-  localStorage.setItem(
-    "admission-students",
-    JSON.stringify(registeredStudents)
-  );
-}, [students]);
   const filteredStudents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -138,7 +79,6 @@ useEffect(() => {
       )
     );
   };
-
   const stats = [
     {
       label: "Total Students",
@@ -244,11 +184,12 @@ useEffect(() => {
                   aria-label="Filter by department"
                   className="min-h-11 w-full appearance-none rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-9 text-sm text-slate-600 outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/15 sm:w-40"
                 >
-                  <option value="All">All Departments</option>
-                  <option value="CSE">CSE</option>
-                  <option value="EEE">EEE</option>
-                  <option value="BBA">BBA</option>
-                  <option value="Civil">Civil</option>
+                 <option value="All">All Departments</option>
+{departments.map((department) => (
+  <option key={department.id} value={department.code}>
+    {department.code}
+  </option>
+))}
                 </select>
                 <ChevronDown
                   size={16}
