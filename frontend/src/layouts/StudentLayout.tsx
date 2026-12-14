@@ -2,22 +2,35 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Menu, Bell, ChevronDown, LogOut } from "lucide-react";
-import { router } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import StudentSidebar from "../components/common/StudentSidebar";
 
 interface StudentLayoutProps {
   children: ReactNode;
 }
+interface StudentProfile {
+  name: string;
+  student_number: string | null;
+}
 
+interface PageProps {
+  studentProfile: StudentProfile;
+}
 export default function StudentLayout({ children }: StudentLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+const { studentProfile } = usePage<PageProps>().props;
 
+const studentName = studentProfile?.name ?? "Student";
+const studentNumber = studentProfile?.student_number ?? "—";
+const initials = studentName.trim().charAt(0).toUpperCase() || "S";
   return (
     <div className="min-h-screen bg-slate-50">
-      <StudentSidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
+     <StudentSidebar
+  open={sidebarOpen}
+  onClose={() => setSidebarOpen(false)}
+  studentName={studentName}
+  studentNumber={studentNumber}
+/>
 
       <div className="min-h-screen lg:pl-72">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-blue-100/50 bg-gradient-to-r from-blue-50/80 via-white/75 to-indigo-50/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
@@ -53,12 +66,12 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
 
             <div className="flex items-center gap-2 border-l border-slate-200 pl-3 sm:pl-5">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
-                S
+                {initials}
               </div>
 
               <div className="hidden sm:block">
   <p className="text-xs font-semibold text-slate-800">
-    Student Name
+    {studentName}
   </p>
   <p className="text-[11px] text-slate-500">Student</p>
 </div>

@@ -43,7 +43,27 @@ Route::middleware(['auth', 'role:instructor'])->group(function () {
         ->where('path', '.*');
 });
 
+
 Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('/student/{path?}', fn () => Inertia::render('Student/Dashboard'))
-        ->where('path', '.*');
+    Route::get('/student/{path?}', function () {
+        $user = auth()->user();
+
+        $student = $user->student()
+            ->with(['program', 'admissionSemester'])
+            ->first();
+
+        return Inertia::render('Student/Dashboard', [
+            'studentProfile' => [
+                'name' => $user->name,
+                'student_number' => $student?->student_number,
+                'program' => $student?->program?->name,
+                'phone' => $student?->phone,
+                'email' => $student?->personal_email ?: $user->email,
+                'date_of_birth' => $student?->date_of_birth?->format('d F Y'),
+                'admission_semester' => $student?->admissionSemester?->name,
+                'present_address' => $student?->present_address,
+            ],
+        ]);
+    })->where('path', '.*');
 });
+

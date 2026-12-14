@@ -24,6 +24,8 @@ import Logo from "./Logo";
 interface StudentSidebarProps {
   open: boolean;
   onClose: () => void;
+  studentName: string;
+  studentNumber: string | null;
 }
 
 const navigation = [
@@ -141,6 +143,8 @@ const navigation = [
 export default function StudentSidebar({
   open,
   onClose,
+  studentName,
+  studentNumber,
 }: StudentSidebarProps) {
   const location = useLocation();
 
@@ -204,10 +208,10 @@ export default function StudentSidebar({
             Signed in as
           </p>
           <p className="mt-2 text-sm font-bold text-white">
-            Student Name
+            {studentName}
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            Student ID: —
+            Student ID: {studentNumber ?? "—"}
           </p>
         </div>
 
