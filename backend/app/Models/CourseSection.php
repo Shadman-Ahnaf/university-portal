@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class CourseSection extends Model
 {
     protected $fillable = [
+        'course_offering_id',
         'course_id',
         'semester_id',
         'section_name',
@@ -16,6 +17,11 @@ class CourseSection extends Model
         'room',
         'status',
     ];
+
+    public function offering(): BelongsTo
+    {
+        return $this->belongsTo(CourseOffering::class, 'course_offering_id');
+    }
 
     public function course(): BelongsTo
     {

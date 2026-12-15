@@ -26,6 +26,7 @@ export default function AdminDashboard() {
                     <Route path="results" element={<Results />} />
                     <Route path="courses" element={<Courses />} />
                     <Route path="courses/add" element={<AddCourse />} />
+                    <Route path="courses/:courseId/edit" element={<AddCourse />} />
                     <Route path="faculty" element={<Faculty />} />
                     <Route path="faculty/add" element={<AddFaculty />} />
                     <Route path="departments" element={<Departments />} />

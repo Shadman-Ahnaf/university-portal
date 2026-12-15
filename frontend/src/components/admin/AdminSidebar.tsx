@@ -5,6 +5,7 @@ import {
   ShieldCheck,
   Users,
   Building2,
+  BookOpen,
   FileCheck,
   Wallet,
   Settings,
@@ -20,6 +21,7 @@ interface AdminSidebarProps {
 const navigation = [
   { label: "Dashboard", path: "/admin", icon: LayoutDashboard, end: true },
   { label: "User Management", path: "/admin/users", icon: Users },
+  { label: "Courses", path: "/admin/courses", icon: BookOpen },
   { label: "Departments", path: "/admin/departments", icon: Building2 },
   { label: "Result Publication", path: "/admin/results", icon: FileCheck },
   { label: "Finance Oversight", path: "/admin/finance", icon: Wallet },
