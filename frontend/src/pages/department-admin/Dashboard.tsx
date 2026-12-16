@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { usePage } from "@inertiajs/react";
 
 interface DashboardProps {
+  [key: string]: unknown;
   department: {
     id: number;
     name: string;

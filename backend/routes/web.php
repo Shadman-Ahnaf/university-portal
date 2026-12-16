@@ -13,6 +13,10 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\DepartmentAdmin\CourseOfferingController;
 use App\Http\Controllers\DepartmentAdmin\DashboardController;
+use App\Http\Controllers\DepartmentAdmin\StudentController;
+use App\Http\Controllers\DepartmentAdmin\FacultyController;
+use App\Http\Controllers\DepartmentAdmin\CourseController as DepartmentCourseController;
+use App\Http\Controllers\DepartmentAdmin\CourseAssignmentController;
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
@@ -40,10 +44,10 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::put('/admin/courses/{course}', [CourseController::class, 'update']);
     Route::patch('/admin/courses/{course}/status', [CourseController::class, 'toggleStatus']);
     // Department Management API
-Route::get('/admin/departments', [DepartmentController::class, 'index']);
-Route::post('/admin/departments', [DepartmentController::class, 'store']);
-Route::put('/admin/departments/{department}', [DepartmentController::class, 'update']);
-Route::patch('/admin/departments/{department}/status', [DepartmentController::class, 'toggleStatus']);
+    Route::get('/admin/departments', [DepartmentController::class, 'index']);
+    Route::post('/admin/departments', [DepartmentController::class, 'store']);
+    Route::put('/admin/departments/{department}', [DepartmentController::class, 'update']);
+    Route::patch('/admin/departments/{department}/status', [DepartmentController::class, 'toggleStatus']);
 
 // Program Management API
 Route::post('/admin/departments/{department}/programs', [DepartmentController::class, 'storeProgram']);
@@ -87,18 +91,35 @@ Route::patch('/admin/programs/{program}/status', [DepartmentController::class, '
     })->where('path', '.*');
 
 });
+
+
+
 Route::middleware(['auth', 'role:department_admin'])->group(function () {
         // Department Admin Dashboard
    Route::get(
     '/department-admin',
     [DashboardController::class, 'index']
 );
-
+Route::get(
+    '/department-admin/students',
+    [StudentController::class, 'index']
+);
+Route::get(
+    '/department-admin/faculty',
+    [FacultyController::class, 'index']
+);
+Route::get(
+    '/department-admin/courses',
+    [DepartmentCourseController::class, 'index']
+);
     Route::get(
         '/department-admin/course-offerings',
         [CourseOfferingController::class, 'index']
     );
-
+Route::get(
+    '/department-admin/course-assignments',
+    [CourseAssignmentController::class, 'index']
+);
     Route::post(
         '/department-admin/course-offerings',
         [CourseOfferingController::class, 'store']

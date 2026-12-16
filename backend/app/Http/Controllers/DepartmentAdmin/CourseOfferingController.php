@@ -172,7 +172,7 @@ public function index()
                 Rule::unique('course_sections', 'section_name')
                     ->where('course_offering_id', $offering->id),
             ],
-            'capacity' => ['required', 'integer', 'min:1'],
+            'capacity' => ['required', 'integer', 'min:1', 'max:50'],
             'room' => ['required', 'string', 'max:255'],
         ]);
 

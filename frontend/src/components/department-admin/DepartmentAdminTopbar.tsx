@@ -6,11 +6,12 @@ interface DepartmentAdminTopbarProps {
 }
 
 interface SharedProps {
-  department: {
+  [key: string]: unknown;
+  department?: {
     id: number;
     name: string;
     code: string;
-  } | null;
+  };
 }
 
 export default function DepartmentAdminTopbar({

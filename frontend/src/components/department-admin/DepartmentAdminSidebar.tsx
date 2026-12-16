@@ -18,11 +18,12 @@ interface DepartmentAdminSidebarProps {
 }
 
 interface SharedProps {
-  department: {
+  [key: string]: unknown;
+  department?: {
     id: number;
     name: string;
     code: string;
-  } | null;
+  };
 }
 
 const navigation = [
