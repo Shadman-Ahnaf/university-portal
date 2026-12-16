@@ -1,7 +1,7 @@
 
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, UserRound, GraduationCap, MapPin, Phone, Mail } from "lucide-react";
+import { ArrowLeft, UserRound, GraduationCap, Phone, Mail } from "lucide-react";
 
 interface Student {
   id: string;

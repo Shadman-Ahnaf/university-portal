@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Menu, Bell, ChevronDown, LogOut } from "lucide-react";
 import { router, usePage } from "@inertiajs/react";
 import StudentSidebar from "../components/common/StudentSidebar";
-
+import type { PageProps as InertiaPageProps } from "@inertiajs/core";
 interface StudentLayoutProps {
   children: ReactNode;
 }
@@ -12,8 +12,7 @@ interface StudentProfile {
   name: string;
   student_number: string | null;
 }
-
-interface PageProps {
+interface PageProps extends InertiaPageProps {
   studentProfile: StudentProfile;
 }
 export default function StudentLayout({ children }: StudentLayoutProps) {

@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
@@ -66,7 +65,12 @@ interface StaffForm {
   departmentId: string;
   password: string;
 }
-
+const ROLE_SLUGS: Record<StaffRole, string> = {
+  "Department Admin": "department_admin",
+  "Admission Officer": "admission_officer",
+  "Finance Officer": "finance_officer",
+  Instructor: "instructor",
+};
 const emptyForm: StaffForm = {
   name: "",
   email: "",
@@ -240,7 +244,7 @@ export default function UserManagement() {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        role: form.role,
+        role: ROLE_SLUGS[form.role],
         department_id: requiresDepartment(form.role)
           ? Number(form.departmentId)
           : null,

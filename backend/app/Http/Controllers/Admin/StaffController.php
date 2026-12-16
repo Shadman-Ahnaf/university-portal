@@ -94,25 +94,37 @@ private const ROLE_LABELS = [
     /**
      * Create a staff account.
      */
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'role' => ['required', Rule::in(self::STAFF_ROLES)],
-            'department_id' => [
-                Rule::requiredIf(
-                    in_array($request->input('role'), [
-                        'department_admin',
-                        'instructor',
-                    ])
-                ),
-                'nullable',
-                'exists:departments,id',
-            ],
-            'password' => ['required', 'string', 'min:8'],
-        ]);
+
+public function store(Request $request)
+{
+    $departmentRules = [
+        Rule::requiredIf(
+            in_array($request->input('role'), [
+                'department_admin',
+                'instructor',
+            ])
+        ),
+        'nullable',
+        'exists:departments,id',
+    ];
+
+    // Only one Department Admin can manage each department.
+    if ($request->input('role') === 'department_admin') {
+        $departmentRules[] = Rule::unique(
+            'department_user_assignments',
+            'department_id'
+        );
+    }
+
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'phone' => ['nullable', 'string', 'max:30'],
+        'role' => ['required', Rule::in(self::STAFF_ROLES)],
+        'department_id' => $departmentRules,
+        'password' => ['required', 'string', 'min:8'],
+    ]);
+
 
         $role = Role::where('name', $validated['role'])->firstOrFail();
 

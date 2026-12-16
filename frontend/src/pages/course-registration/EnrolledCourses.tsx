@@ -1,12 +1,10 @@
 
 import { useEffect, useState } from "react";
 import {
-  Clock,
   Trash2,
   CheckCircle2,
   BookOpen,
   Lock,
-  AlertCircle,
 } from "lucide-react";
 import {
   REGISTRATION_END,

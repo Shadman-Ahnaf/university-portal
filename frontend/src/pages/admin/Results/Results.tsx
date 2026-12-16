@@ -12,7 +12,6 @@ import {
   X,
   Send,
   AlertCircle,
-  BookOpen,
 } from "lucide-react";
 
 type ResultStatus = "Pending Review" | "Published" | "Returned";

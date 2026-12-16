@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import {
   X,
-  Users,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";

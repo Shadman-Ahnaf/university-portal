@@ -34,9 +34,9 @@ type Semester = {
 };
 
 type Props = {
-  departments: Department[];
-  programs: Program[];
-  semesters: Semester[];
+  departments?: Department[];
+  programs?: Program[];
+  semesters?: Semester[];
 };
 
 type FormData = {
@@ -168,9 +168,9 @@ function Field({
 }
 
 export default function AddStudent({
-  departments,
-  programs,
-  semesters,
+  departments = [],
+  programs = [],
+  semesters = [],
 }: Props) {
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(initialForm);

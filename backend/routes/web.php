@@ -12,11 +12,17 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\DepartmentAdmin\CourseOfferingController;
+use App\Http\Controllers\DepartmentAdmin\DashboardController;
 Route::middleware('guest')->group(function () {
-    Route::get('/', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
-});
+    Route::get('/', [AuthenticatedSessionController::class, 'create'])
+        ->name('login');
 
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])
+        ->name('login.page');
+
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+        ->name('login.store');
+});
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
@@ -82,6 +88,11 @@ Route::patch('/admin/programs/{program}/status', [DepartmentController::class, '
 
 });
 Route::middleware(['auth', 'role:department_admin'])->group(function () {
+        // Department Admin Dashboard
+   Route::get(
+    '/department-admin',
+    [DashboardController::class, 'index']
+);
 
     Route::get(
         '/department-admin/course-offerings',

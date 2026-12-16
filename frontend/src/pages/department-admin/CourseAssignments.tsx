@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import {
   Search,
@@ -119,7 +118,7 @@ export default function CourseAssignments() {
   const [editing, setEditing] = useState<Assignment | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [, setSuccess] = useState("");
 
   const filteredAssignments = useMemo(() => {
     return assignments.filter((assignment) => {
@@ -255,13 +254,6 @@ export default function CourseAssignments() {
   const activeCount = assignments.filter(
     (item) => item.status === "Active"
   ).length;
-
-  const totalSections = new Set(
-    assignments.map(
-      (item) =>
-        `${item.courseCode}-${item.section}-${item.semester}-${item.academicYear}`
-    )
-  ).size;
 
   return (
     <div className="space-y-6">

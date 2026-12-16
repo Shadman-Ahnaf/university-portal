@@ -1,4 +1,4 @@
-
+import type { PageProps } from "@inertiajs/core";
 import {
   Users,
   GraduationCap,
@@ -8,7 +8,6 @@ import {
   FileCheck,
   ArrowUpRight,
   Clock,
-  CheckCircle2,
   CalendarDays,
   Wallet,
   MoreHorizontal,
@@ -29,8 +28,7 @@ interface RecentStudent {
   date: string;
   status: string;
 }
-
-interface DashboardProps {
+interface DashboardProps extends PageProps {
   statistics: DashboardStats;
   recentStudents: RecentStudent[];
 }

@@ -1,12 +1,15 @@
+
 import { NavLink } from "react-router-dom";
+import { usePage } from "@inertiajs/react";
 import {
   LayoutDashboard,
   GraduationCap,
   Users,
   BookOpen,
-  ClipboardList,
   X,
   Building2,
+  Layers,
+  ClipboardList,
 } from "lucide-react";
 
 interface DepartmentAdminSidebarProps {
@@ -14,27 +17,30 @@ interface DepartmentAdminSidebarProps {
   onClose: () => void;
 }
 
+interface SharedProps {
+  department: {
+    id: number;
+    name: string;
+    code: string;
+  } | null;
+}
+
 const navigation = [
   { name: "Dashboard", path: "/department-admin", icon: LayoutDashboard },
   { name: "Students", path: "/department-admin/students", icon: GraduationCap },
   { name: "Faculty", path: "/department-admin/faculty", icon: Users },
   { name: "Courses", path: "/department-admin/courses", icon: BookOpen },
-  {
-    name: "Course Assignments",
-    path: "/department-admin/course-assignments",
-    icon: ClipboardList,
-  },
-  {
-    name: "Academic Overview",
-    path: "/department-admin/academic-overview",
-    icon: Building2,
-  },
+  { name: "Course Offerings", path: "/department-admin/course-offerings", icon: Layers },
+  { name: "Course Assignments", path: "/department-admin/course-assignments", icon: ClipboardList },
+  { name: "Academic Overview", path: "/department-admin/academic-overview", icon: Building2 },
 ];
 
 export default function DepartmentAdminSidebar({
   isOpen,
   onClose,
 }: DepartmentAdminSidebarProps) {
+  const { department } = usePage<SharedProps>().props;
+
   return (
     <>
       {isOpen && (
@@ -66,7 +72,14 @@ export default function DepartmentAdminSidebar({
 
         <div className="border-b border-white/10 px-6 py-4">
           <p className="text-xs text-blue-200">Assigned Department</p>
-          <p className="mt-1 text-sm font-medium">Computer Science & Engineering</p>
+          <p className="mt-1 text-sm font-medium">
+            {department?.name ?? "No department assigned"}
+          </p>
+          {department?.code && (
+            <p className="mt-1 text-xs text-purple-200">
+              {department.code}
+            </p>
+          )}
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
@@ -96,7 +109,9 @@ export default function DepartmentAdminSidebar({
 
         <div className="border-t border-white/10 px-6 py-4">
           <p className="text-xs text-blue-200">University Portal</p>
-          <p className="mt-1 text-xs text-blue-100">Department Administration</p>
+          <p className="mt-1 text-xs text-blue-100">
+            Department Administration
+          </p>
         </div>
       </aside>
     </>

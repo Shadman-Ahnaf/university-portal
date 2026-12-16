@@ -13,10 +13,10 @@ interface AdmissionRecord {
 }
 
 interface Props {
-  records: AdmissionRecord[];
+  records?: AdmissionRecord[];
 }
 
-export default function AdmissionRecords({ records }: Props) {
+export default function AdmissionRecords({ records = [] }: Props) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 

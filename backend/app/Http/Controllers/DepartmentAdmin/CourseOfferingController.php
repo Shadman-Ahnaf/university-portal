@@ -30,55 +30,72 @@ class CourseOfferingController extends Controller
     /**
      * Load courses, semesters and existing offerings.
      */
-    public function index()
-    {
-        $assignment = $this->departmentAssignment();
-        $departmentId = $assignment->department_id;
+   
+public function index()
+{
+    $assignment = $this->departmentAssignment();
+    $departmentId = $assignment->department_id;
 
-        $courses = Course::where('is_active', true)
-            ->whereHas('departments', function ($query) use ($departmentId) {
-                $query->where('departments.id', $departmentId);
-            })
-            ->orderBy('course_code')
-            ->get([
-                'id',
-                'course_code',
-                'course_title',
-                'credit_hours',
-            ]);
-
-        $semesters = Semester::with('academicYear:id,name')
-            ->orderByDesc('start_date')
-            ->get([
-                'id',
-                'academic_year_id',
-                'name',
-                'term_number',
-                'start_date',
-                'end_date',
-                'status',
-            ]);
-
-        $offerings = CourseOffering::with([
-            'course:id,course_code,course_title,credit_hours',
-            'semester:id,name,term_number',
-            'sections.assignments.faculty.user:id,name,email',
-        ])
-            ->where('department_id', $departmentId)
-            ->latest()
-            ->get();
-
-        return response()->json([
-            'department' => $assignment->department()->first([
-                'id',
-                'name',
-                'code',
-            ]),
-            'courses' => $courses,
-            'semesters' => $semesters,
-            'offerings' => $offerings,
+    // Active courses belonging to the assigned department
+    $courses = Course::where('is_active', true)
+        ->whereHas('departments', function ($query) use ($departmentId) {
+            $query->where('departments.id', $departmentId);
+        })
+        ->orderBy('course_code')
+        ->get([
+            'id',
+            'course_code',
+            'course_title',
+            'credit_hours',
         ]);
-    }
+
+    // University-wide semesters
+    $semesters = Semester::with('academicYear:id,name')
+        ->orderByDesc('start_date')
+        ->get([
+            'id',
+            'academic_year_id',
+            'name',
+            'term_number',
+            'start_date',
+            'end_date',
+            'status',
+        ]);
+
+    // Faculty belonging to the assigned department
+    $faculty = Faculty::with('user:id,name,email')
+        ->where('department_id', $departmentId)
+        ->orderBy('faculty_number')
+        ->get([
+            'id',
+            'user_id',
+            'faculty_number',
+            'designation',
+            'employment_status',
+        ]);
+
+    // Offerings belonging only to the assigned department
+    $offerings = CourseOffering::with([
+        'course:id,course_code,course_title,credit_hours',
+        'semester:id,name,term_number',
+        'sections.assignments.faculty.user:id,name,email',
+    ])
+        ->where('department_id', $departmentId)
+        ->latest()
+        ->get();
+
+    return response()->json([
+        'department' => $assignment->department()->first([
+            'id',
+            'name',
+            'code',
+        ]),
+        'courses' => $courses,
+        'semesters' => $semesters,
+        'faculty' => $faculty,
+        'offerings' => $offerings,
+    ]);
+}
 
     /**
      * Create a course offering.

@@ -28,13 +28,12 @@ type Department = {
 };
 
 type Props = {
-  students: Student[];
-  departments: Department[];
+  students?: Student[];
+  departments?: Department[];
 };
-
 export default function Students({
-  students: databaseStudents,
-  departments,
+  students: databaseStudents = [],
+  departments = [],
 }: Props) {
   const [students, setStudents] = useState<Student[]>(databaseStudents);
   const [search, setSearch] = useState("");

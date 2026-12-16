@@ -16,11 +16,26 @@ class HandleInertiaRequests extends Middleware
 
     public function share(Request $request): array
     {
+        $user = $request->user();
+
+        $department = $user
+            ?->departmentAssignments()
+            ->with('department')
+            ->first()
+            ?->department;
+
         return [
             ...parent::share($request),
+
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
             ],
+
+            'department' => $department ? [
+                'id' => $department->id,
+                'name' => $department->name,
+                'code' => $department->code,
+            ] : null,
         ];
     }
 }

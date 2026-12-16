@@ -1,6 +1,5 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Building2,
   GraduationCap,
@@ -163,7 +162,6 @@ function FormField({
 }
 
 export default function Departments() {
-  const navigate = useNavigate();
 
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState(true);

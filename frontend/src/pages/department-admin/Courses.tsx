@@ -5,7 +5,6 @@ import {
   Filter,
   Eye,
   Plus,
-  BookOpen,
   Pencil,
   X,
 } from "lucide-react";
@@ -73,17 +72,6 @@ const initialCourses: Course[] = [
     status: "Inactive",
   },
 ];
-
-const emptyCourse: Course = {
-  id: "",
-  code: "",
-  title: "",
-  credits: 3,
-  type: "Core",
-  level: "Level 1",
-  semester: "Semester 1",
-  status: "Active",
-};
 
 export default function DepartmentCourses() {
   const [courses, setCourses] = useState<Course[]>(initialCourses);
