@@ -42,13 +42,30 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::get('/admin/courses', [CourseController::class, 'index']);
     Route::post('/admin/courses', [CourseController::class, 'store']);
     Route::put('/admin/courses/{course}', [CourseController::class, 'update']);
+    Route::patch('/admin/course-offerings/{offering}/approve', [
+    \App\Http\Controllers\Admin\CourseOfferingController::class,
+    'approve'
+]);
+
+Route::patch('/admin/course-offerings/{offering}/reject', [
+    \App\Http\Controllers\Admin\CourseOfferingController::class,
+    'reject'
+]);
+
+Route::patch('/admin/course-offerings/{offering}/publish', [
+    \App\Http\Controllers\Admin\CourseOfferingController::class,
+    'publish'
+]);
     Route::patch('/admin/courses/{course}/status', [CourseController::class, 'toggleStatus']);
     // Department Management API
     Route::get('/admin/departments', [DepartmentController::class, 'index']);
     Route::post('/admin/departments', [DepartmentController::class, 'store']);
     Route::put('/admin/departments/{department}', [DepartmentController::class, 'update']);
     Route::patch('/admin/departments/{department}/status', [DepartmentController::class, 'toggleStatus']);
-
+Route::get('/api/admin/course-offerings', [
+    \App\Http\Controllers\Admin\CourseOfferingController::class,
+    'index'
+]);
 // Program Management API
 Route::post('/admin/departments/{department}/programs', [DepartmentController::class, 'storeProgram']);
 Route::put('/admin/programs/{program}', [DepartmentController::class, 'updateProgram']);

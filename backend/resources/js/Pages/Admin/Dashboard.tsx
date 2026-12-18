@@ -13,7 +13,7 @@ import Faculty from "../../../../../frontend/src/pages/admin/Faculty";
 import AddFaculty from "../../../../../frontend/src/pages/admin/AddFaculty";
 import Departments from "../../../../../frontend/src/pages/admin/Departments";
 import AddDepartment from "../../../../../frontend/src/pages/admin/AddDepartment";
-
+import CourseOfferings from "../../../../../frontend/src/pages/admin/CourseOfferings";
 export default function AdminDashboard() {
     return (
         <BrowserRouter>
@@ -24,6 +24,7 @@ export default function AdminDashboard() {
                     <Route path="students" element={<Students />} />
                     <Route path="students/add" element={<AddStudent />} />
                     <Route path="results" element={<Results />} />
+                    <Route path="course-offerings" element={<CourseOfferings />} />
                     <Route path="courses" element={<Courses />} />
                     <Route path="courses/add" element={<AddCourse />} />
                     <Route path="courses/:courseId/edit" element={<AddCourse />} />

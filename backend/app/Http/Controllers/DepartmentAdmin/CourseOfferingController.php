@@ -13,7 +13,8 @@ use App\Models\Semester;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-
+use App\Models\ClassRoutine;
+use Carbon\Carbon;
 class CourseOfferingController extends Controller
 {
     /**
@@ -148,34 +149,56 @@ public function index()
     /**
      * Add a section to an offering.
      */
-    public function storeSection(Request $request, CourseOffering $offering)
-    {
-        $assignment = $this->departmentAssignment();
+    
+public function storeSection(Request $request, CourseOffering $offering)
+{
+    $assignment = $this->departmentAssignment();
 
-        abort_unless(
-            $offering->department_id === $assignment->department_id,
-            403,
-            'You cannot manage another department\'s offering.'
-        );
+    abort_unless(
+        $offering->department_id === $assignment->department_id,
+        403
+    );
 
-        abort_unless(
-            $offering->status === 'draft',
-            422,
-            'Sections can only be added to draft offerings.'
-        );
+    abort_unless($offering->status === 'draft', 422, 'This offering is not editable.');
 
-        $validated = $request->validate([
-            'section_name' => [
-                'required',
-                'string',
-                'max:50',
-                Rule::unique('course_sections', 'section_name')
-                    ->where('course_offering_id', $offering->id),
-            ],
-            'capacity' => ['required', 'integer', 'min:1', 'max:50'],
-            'room' => ['required', 'string', 'max:255'],
-        ]);
+    $course = Course::findOrFail($offering->course_id);
+    $creditHours = (int) $course->credit_hours;
 
+    $validated = $request->validate([
+        'section_name' => [
+            'required',
+            'string',
+            'max:50',
+            Rule::unique('course_sections', 'section_name')
+                ->where('course_offering_id', $offering->id),
+        ],
+        'capacity' => ['required', 'integer', 'min:1', 'max:50'],
+        'room' => ['required', 'string', 'max:255'],
+        'days' => ['required', 'array', 'size:' . $creditHours],
+        'days.*' => [
+            'required',
+            'string',
+            'distinct',
+            Rule::in(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday']),
+        ],
+        'start_time' => ['required', 'date_format:H:i'],
+    ]);
+
+    $startTime = Carbon::createFromFormat('H:i', $validated['start_time']);
+    $endTime = $startTime->copy()->addHour();
+
+    abort_if(
+        $endTime->format('Y-m-d') !== $startTime->format('Y-m-d'),
+        422,
+        'The class must finish within the same day.'
+    );
+
+    return DB::transaction(function () use (
+        $validated,
+        $offering,
+        $startTime,
+        $endTime
+    ) {
         $section = CourseSection::create([
             'course_offering_id' => $offering->id,
             'course_id' => $offering->course_id,
@@ -186,11 +209,23 @@ public function index()
             'status' => 'open',
         ]);
 
+        foreach ($validated['days'] as $day) {
+            ClassRoutine::create([
+                'course_section_id' => $section->id,
+                'day_of_week' => $day,
+                'start_time' => $startTime->format('H:i:s'),
+                'end_time' => $endTime->format('H:i:s'),
+                'room' => $validated['room'],
+            ]);
+        }
+
         return response()->json([
-            'message' => 'Section created successfully.',
-            'section' => $section->load('offering'),
+            'message' => 'Section and class schedule created successfully.',
+            'section' => $section->load('classRoutines'),
         ], 201);
-    }
+    });
+}
+
 
     /**
      * Assign an instructor to a section.

@@ -8,17 +8,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CourseOffering extends Model
 {
-    protected $fillable = [
-        'course_id',
-        'department_id',
-        'semester_id',
-        'status',
-        'created_by',
-        'reviewed_by',
-        'submitted_at',
-        'reviewed_at',
-        'published_at',
-    ];
+protected $fillable = [
+    'course_id',
+    'department_id',
+    'semester_id',
+    'status',
+    'created_by',
+    'reviewed_by',
+    'submitted_at',
+    'reviewed_at',
+    'published_at',
+    'review_note',
+];
 
     protected function casts(): array
     {
