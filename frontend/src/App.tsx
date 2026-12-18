@@ -141,6 +141,7 @@ function App() {
           <Route path="students" element={<Students />} />
           <Route path="students/add" element={<AddStudent />} />
           <Route path="results" element={<Results />} />
+          <Route path="course-offerings" element={<CourseOfferings />} />
           <Route path="courses" element={<Courses />} />
           <Route path="courses/add" element={<AddCourse />} />
           <Route path="courses/:courseId/edit" element={<AddCourse />} />

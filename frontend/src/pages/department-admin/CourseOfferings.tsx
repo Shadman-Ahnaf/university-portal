@@ -184,6 +184,11 @@ export default function CourseOfferings() {
   const [capacity, setCapacity] = useState("35");
   const [room, setRoom] = useState("");
 
+  const [selectedDays, setSelectedDays] = useState<string[]>([]);
+  const [startTime, setStartTime] = useState("10:00");
+
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+
   const [facultyId, setFacultyId] = useState<Record<number, string>>({});
 
   const [search, setSearch] = useState("");
@@ -210,6 +215,26 @@ export default function CourseOfferings() {
   }, []);
 
   const offerings = data?.offerings ?? [];
+
+  const activeOffering = offerings.find(
+    (offering) => offering.id === showSectionForm
+  );
+
+  const requiredDays = Math.round(
+  Number(activeOffering?.course.credit_hours ?? 0)
+);
+
+  const endTime = (() => {
+    const [hours, minutes] = startTime.split(":").map(Number);
+    const totalMinutes = hours * 60 + minutes + 60;
+
+    if (totalMinutes >= 24 * 60) return "";
+
+    const endHours = Math.floor(totalMinutes / 60);
+    const endMinutes = totalMinutes % 60;
+
+    return `${String(endHours).padStart(2, "0")}:${String(endMinutes).padStart(2, "0")}`;
+  })();
 
   const filteredOfferings = useMemo(() => {
     return offerings.filter((offering) => {
@@ -289,23 +314,35 @@ export default function CourseOfferings() {
       return;
     }
 
+    if (selectedDays.length !== requiredDays) {
+      setError(`Please select exactly ${requiredDays} weekdays for this course.`);
+      return;
+    }
+
+    if (!endTime) {
+      setError(
+        "Please choose a start time that allows the class to finish within the same day."
+      );
+      return;
+    }
+
     setSaving(true);
 
     try {
-      await apiRequest(
-        `${API}/${offeringId}/sections`,
-        "POST",
-        {
-          section_name: sectionName.trim().toUpperCase(),
-          capacity: Number(capacity),
-          room: room.trim() || null,
-        }
-      );
+      await apiRequest(`${API}/${offeringId}/sections`, "POST", {
+        section_name: sectionName.trim().toUpperCase(),
+        capacity: Number(capacity),
+        room: room.trim(),
+        days: selectedDays,
+        start_time: startTime,
+      });
 
       setShowSectionForm(null);
       setSectionName("");
       setCapacity("35");
       setRoom("");
+      setSelectedDays([]);
+      setStartTime("10:00");
       setSuccess("Section created successfully.");
 
       await loadData();
@@ -363,6 +400,7 @@ export default function CourseOfferings() {
 
   const submitOffering = async (offering: Offering) => {
     resetMessages();
+
 
     const sections = offering.sections ?? [];
 
@@ -578,7 +616,12 @@ export default function CourseOfferings() {
                     <button
                       onClick={() => {
                         resetMessages();
-                        setShowSectionForm(offering.id);
+                        setSectionName("");
+setCapacity("35");
+setRoom("");
+setSelectedDays([]);
+setStartTime("10:00");
+setShowSectionForm(offering.id);
                       }}
                       className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                     >
@@ -828,6 +871,70 @@ export default function CourseOfferings() {
                 className={inputClass}
               />
             </label>
+
+<div className="mt-4">
+  <p className="text-sm font-medium text-slate-700">
+    Class Days * ({requiredDays} {requiredDays === 1 ? "day" : "days"} required)
+  </p>
+
+  <div className="mt-2 grid grid-cols-5 gap-2">
+    {weekdays.map((day) => {
+      const selected = selectedDays.includes(day);
+      const limitReached = selectedDays.length >= requiredDays;
+
+      return (
+        <button
+          key={day}
+          type="button"
+          onClick={() => {
+            setSelectedDays((previous) =>
+              selected
+                ? previous.filter((item) => item !== day)
+                : limitReached
+                  ? previous
+                  : [...previous, day]
+            );
+          }}
+          className={`rounded-lg border px-2 py-2 text-xs font-medium transition ${
+            selected
+              ? "border-[#167D8D] bg-[#167D8D]/10 text-[#167D8D]"
+              : "border-slate-200 text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          {day.slice(0, 3)}
+        </button>
+      );
+    })}
+  </div>
+
+  <p className="mt-1 text-xs text-slate-500">
+    Friday and Saturday are off. Select exactly {requiredDays} days.
+  </p>
+</div>
+
+<div className="mt-4 grid grid-cols-2 gap-4">
+  <label className="block text-sm font-medium text-slate-700">
+    Class Starts *
+    <input
+      required
+      type="time"
+      value={startTime}
+      onChange={(event) => setStartTime(event.target.value)}
+      className={inputClass}
+    />
+  </label>
+
+  <label className="block text-sm font-medium text-slate-700">
+    Class Ends
+    <input
+      type="time"
+      value={endTime}
+      readOnly
+      className={`${inputClass} bg-slate-50`}
+    />
+  </label>
+</div>
+
 
             <div className="mt-6 flex justify-end gap-3">
               <button
